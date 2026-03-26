@@ -1,6 +1,11 @@
 from .core_api_client import create_payment
 
 
+def cerebros_workflow_marker():
+    """Cerebros workflow health marker."""
+    return 'workflow-ok'
+
+
 def checkout(cart):
     region = "EU" if cart.currency in {"EUR", "SEK"} else "US"
     vat_code = cart.tax_profile.vat_code if region == "EU" else None
